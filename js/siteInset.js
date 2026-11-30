@@ -2,6 +2,7 @@ import{VTshape} from "./VTshapes.js"
 import{VTcounties} from "./VTshapes.js"
 import{FBMP_transects} from "./VTshapes.js"
 import{FBMP_points} from "./VTshapes.js"
+import{cartoKey} from "./config.js"
 
 var PlotFocusMap = null;
 
@@ -32,7 +33,8 @@ function makeTransectMap(SELECTEDSITE){
       }).setView([Sitecenter[0][1],Sitecenter[0][0]]);
   
   // Add base map layer
- var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+ var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=' + cartoKey, 
+  {
     attribution: '© OpenStreetMap contributors, CartoDB'
   })
   
