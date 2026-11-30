@@ -1,5 +1,4 @@
 export var apiUrl;
-export const cartoKey = 'cb1_3vqj_1_7236b92030e2a0260c73be12';
 
 let hostname = window.location.hostname
 switch (hostname) {

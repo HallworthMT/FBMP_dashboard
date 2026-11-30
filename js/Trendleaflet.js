@@ -5,7 +5,7 @@ import{FBMP_points} from "./VTshapes.js"
 import{sel_species} from "./sppSummary.js"
 import{sppTrendMap} from "./sppSummary.js"
 import { apiUrl } from './config.js';
-import { cartoKey } from './config.js';
+import { lightGrayBasemap } from "./basemap.js";
 
 // Imported variables are read-only in ES modules, so the map lives here
 // (remove sppTrendMap from the import in this file; export it if other files need it).
@@ -46,10 +46,7 @@ function makeTrendMap(){
       });
   
   // Add base map layer
- var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key='+ cartoKey,
-   {
-    attribution: '© OpenStreetMap contributors, CartoDB'
-  })
+ var simplebase = lightGrayBasemap()
   
   simplebase.addTo(sppTrendMap);
   
