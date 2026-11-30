@@ -4,6 +4,7 @@
   <link rel="icon" type = "jgp" href="etc/VCE bird sun only.jpg" />
 <head>
 <meta charset="utf-8"/> <!-- resolve 'character encoding' error -->
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <!-- don't allow the browser to cache results -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -50,8 +51,8 @@ pointer-events: none;
 <h1 style= "text-align: center;">Site Summary </h1>
 </div>
 
-<div class="container-fluid" style="margin: 30px;"> 
-  <div class="row" style="height: 600px; width: 100%">
+<div class="container-fluid fbmp-page-body"> 
+  <div class="row fbmp-lg-h600" style="width: 100%">
       <p>Use the dropdown menu above the map on the left to select a Study Site. The survey transect will appear on the map, and the species chart and trend graphic will update. The chart in the center displays the relative abundance of each species detected at the selected point. To view each species' trend, hover over the trend lines. Species are indicated by their <a href="https://vtecostudies.org/wp-content/uploads/2014/08/vce-fbmp-four-letter-codes.pdf" target="_blank" rel="noopener noreferrer">4-letter code</a>.</p>
     <div class="col-lg-4" style="width:100%">
       <div class="row">
@@ -59,7 +60,7 @@ pointer-events: none;
         <select id="SelectSite" style="height:40px;margin-bottom:10px;"></select>
         &#13
       </div> <!-- end row within column -->
-      <div class="row" style="height: 500px" id ="SiteFocusPlot"></div>
+      <div class="row fbmp-map fbmp-lg-h500" id ="SiteFocusPlot"></div>
     </div>
   <!--   <div class="row" id="relative_abundance_div" style="position: relative; height: 50%; border: black">
         <div id="RelativeAbundance_State"></div>
@@ -83,7 +84,7 @@ pointer-events: none;
     </div>
 
     <div class="col-lg-4" style="width:100%">
-      <div class="row" style="height: 500px;" id="TransTrend_doughnut">
+      <div class="row fbmp-chart fbmp-lg-h500" id="TransTrend_doughnut">
         <div id="TransTrendCircle" style="height: 100%; width:100%"></div>
       </div>
     </div>

@@ -18,3 +18,42 @@
     position: relative;
     z-index: 9999;
 }
+
+/* ---------------------------------------------------------------------------
+   Responsive layout for the summary pages.
+   Desktop keeps the original fixed heights, applied only at the Bootstrap
+   breakpoint where the columns sit side by side (md for trendSummary, lg for
+   sppSummary/siteSummary). Below that the columns stack, so rows take their
+   natural height and each chart/map gets an explicit height: the d3 charts and
+   Leaflet maps size themselves from their container when they are drawn.
+--------------------------------------------------------------------------- */
+.fbmp-page-body { margin: 15px; width: auto; }   /* width:auto stops margin overflowing the viewport */
+.fbmp-chart { height: 380px; }
+.fbmp-map   { height: 420px; }
+#Species_Select, #SelectSite { max-width: 100%; }
+
+/* Several .row elements here hold content directly rather than .col children, so
+   Bootstrap's negative row margins push them past the screen edge once stacked. */
+@media (max-width: 991.98px) {
+    .fbmp-page-body .row { margin-left: 0; margin-right: 0; }
+    #Species_Select, #SelectSite { width: 100%; }  /* long option text otherwise widens the page */
+}
+@media (max-width: 767.98px) {
+    .fbmp-flush-rows .row { margin-left: 0; margin-right: 0; }
+    .fbmp-flush-rows #orderedTrends_div { padding: 0; }  /* the dot plot is drawn at this div's full width */
+    .fbmp-flush-rows #Trend_doughnut { height: auto; }  /* doughnut SVG scales to width; let its height follow */
+}
+
+@media (min-width: 768px) {
+    .fbmp-md-h500 { height: 500px; }
+    .fbmp-md-h500 > .fbmp-chart { height: auto; }  /* columns stretch to the 500px row, as before */
+}
+
+@media (min-width: 992px) {
+    .fbmp-page-body  { margin: 30px; }
+    .fbmp-lg-h750    { height: 750px; }
+    .fbmp-lg-h600    { height: 600px; }
+    .fbmp-lg-h500    { height: 500px; }
+    .fbmp-lg-h100pct { height: 100%; }
+    .fbmp-lg-h75pct  { height: 75%; }
+}

@@ -129,3 +129,10 @@
     padding-bottom: 20px;
     border-radius: 10px;
 }
+/* Narrow screens: trends.js sizes the species chart to #relative_abundance_div's full
+   width (padding included) but draws it inside the padded chart box, so drop both
+   horizontal paddings once the columns stack. Desktop is unchanged. */
+@media (max-width: 991.98px) {
+    #relative_abundance_div.landing-species-summary,
+    .landing-species-summary .landing-item-chart { padding-left: 0; padding-right: 0; }
+}

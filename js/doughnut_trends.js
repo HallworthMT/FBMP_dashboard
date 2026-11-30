@@ -68,16 +68,27 @@ var TD_positionInfo = TD_element_info.getBoundingClientRect();
   
   console.log('width = ' + dn_width)
 
+// The species lists below sit at fixed offsets from the doughnut centre (x -200..+310,
+// y -220..+~170). On narrow, stacked screens draw at that fixed size with the centre
+// shifted to fit, and scale the whole SVG down to the container via viewBox.
+// Desktop (>= 768px, columns side by side) draws exactly as before.
+const fitLegend = window.innerWidth < 768 && dn_width < 640;
+const draw_w = fitLegend ? 520 : dn_width;
+const draw_h = fitLegend ? 400 : dn_height;
+const cx = fitLegend ? 210 : dn_width/2;
+const cy = fitLegend ? 230 : dn_height/2;
+
 // Set up dimensions and radius
-const radius = Math.min(dn_width, dn_height) / 6;
+const radius = Math.min(fitLegend ? 460 : dn_width, draw_h) / 6;
 
 // Create SVG container
 const svg = d3.select('#TrendCircle')
 .append('svg')
-.attr('width', dn_width)
-.attr('height', dn_height)
+.attr('width', fitLegend ? '100%' : dn_width)
+.attr('height', fitLegend ? null : dn_height)
+.attr('viewBox', fitLegend ? `0 0 ${draw_w} ${draw_h}` : null)
 .append('g')
-.attr('transform', `translate(${dn_width/2},${dn_height/2})`);
+.attr('transform', `translate(${cx},${cy})`);
 
 // Define color scale
 const color = d3.scaleOrdinal(d3.schemeCategory10);

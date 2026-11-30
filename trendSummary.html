@@ -4,6 +4,7 @@
   <link rel="icon" type = "jgp" href="etc/VCE bird sun only.jpg" />
 <head>
 <meta charset="utf-8"/> <!-- resolve 'character encoding' error -->
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <!-- don't allow the browser to cache results -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -24,15 +25,11 @@
 
 <link rel="stylesheet" href="css/common_page.css">
 
-<script type='module' src="./js/trends.js"></script>
-<script type='module' src="./js/VTshape.js"></script>
-<script type='module' src="./js/VTleaflet.js"></script>
-<script type='module' src="./js/trend_dotplot.js"></script>
-<script type='module' src="./js/Site_abundance.js"></script>
-<script type='module' src="./js/doughnut_trends.js"></script>
-<script type='module' src="./js/SpeciesSelector.js"></script>
-<script type='module' src="./js/yearSurveyed.js"></script>
+<!-- Only this page's charts: #orderedTrends (trend_dotplot) and #TrendCircle (doughnut_trends).
+     Scripts for other pages' elements (maps, site/species panels) throw here, so don't add them. -->
 <script type='module' src="./js/config.js"></script>
+<script type='module' src="./js/trend_dotplot.js"></script>
+<script type='module' src="./js/doughnut_trends.js"></script>
 
 <style>
   .tooltip {
@@ -52,17 +49,17 @@ pointer-events: none;
 <h1 style= "text-align: center;">Trend Summary </h1>
 </div>
 
-<div class="container">
-    <div class="row" style = "height: 100px">
+<div class="container fbmp-flush-rows">
+    <div class="row" style="min-height: 100px">
       <p>The chart below (left) displays population trends for all species. Hover over each trend estimate to reveal the species. The dark red dots indicate species with significant declines, dark blue dots indicate significant increases, while the species showing no significant trend are in light blue if slightly increasing, or light red if slightly declining. Grey lines through the dots indicate the 95% confidence interval. Species are indicated by their <a href="https://vtecostudies.org/wp-content/uploads/2014/08/vce-fbmp-four-letter-codes.pdf" target="_blank" rel="noopener noreferrer">4-letter code</a>.</p>
     </div>
-    <div class="row" style="height: 500px">
-      <div id="orderedTrends_div" class="col-md-7">
+    <div class="row fbmp-md-h500">
+      <div id="orderedTrends_div" class="col-md-7 fbmp-chart">
           <div class = "row">
           <div id="orderedTrends"></div>
           </div>
       </div>
-      <div class="col-md-5" id="Trend_doughnut">
+      <div class="col-md-5 fbmp-chart" id="Trend_doughnut">
             <div id="TrendCircle"></div>
           </div>
     </div>

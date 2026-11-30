@@ -4,6 +4,7 @@
   <link rel="icon" type = "jgp" href="etc/VCE bird sun only.jpg" />
 <head>
 <meta charset="utf-8"/> <!-- resolve 'character encoding' error -->
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <!-- don't allow the browser to cache results -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -53,8 +54,8 @@ pointer-events: none;
 <h1 style= "text-align: center;">Species Focus</h1>
 </div>
 
-<div class="container-fluid" style="margin: 30px;"> 
-  <div class="row" style="height:750px;">
+<div class="container-fluid fbmp-page-body"> 
+  <div class="row fbmp-lg-h750">
     <div class="col-lg-4" style="width:100%">
       <div class="row">
       <p>Select a species from the dropdown menu to view its long-term population trend at all sites combined. Hover over the chart to see relative abundance by year. The grey outline indicates the 95% confidence interval of relative abundance. </p>
@@ -63,8 +64,8 @@ pointer-events: none;
       <br>
       <br>
       </div>
-      <div class="row" style="height: 100%; position: relative">
-        <div id="relative_abundance_div" style="height: 75%; width: 100%; position: relative">
+      <div class="row fbmp-lg-h100pct" style="position: relative">
+        <div id="relative_abundance_div" class="fbmp-chart fbmp-lg-h75pct" style="width: 100%; position: relative">
           <div id="RelativeAbundance_State"></div>
         </div>
       </div>
@@ -83,7 +84,7 @@ pointer-events: none;
         decreasing (<span class="dot" style="background-color: red;"></span>) at a given site.
         Click on the dot to see the name of the study site and the species' population trend estimate for that site.
       </p>
-      <div id="trendSites" class="tabContentBot" style="height:600px; width:100%; overflow:hidden;"></div>
+      <div id="trendSites" class="tabContentBot fbmp-map fbmp-lg-h600" style="width:100%; overflow:hidden;"></div>
       <br>
     </div>
 
@@ -92,7 +93,7 @@ pointer-events: none;
         The map below shows the relative abundance of the selected species at each study site by the size 
         of the circle. Click on the circle to display the site name and the mean abundance at that site.
       </p>
-      <div id="ABUNSites" style="height:600px; width:100%; overflow:hidden;"></div>
+      <div id="ABUNSites" class="fbmp-map fbmp-lg-h600" style="width:100%; overflow:hidden;"></div>
     </div>
   </div>
 </div> <!-- end container -->
