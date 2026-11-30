@@ -671,6 +671,7 @@ console.log(FBMP_transects);
 
 import { getStateTrends } from "./trends.js"
 import { apiUrl } from './config.js';
+import { cartoKey } from './config.js';
 
 var sel_species = "AMGO";
 var spp_full = "American Goldfinch";                  
@@ -767,7 +768,7 @@ dropDown.on("change", function() {
                 });
             
             // Add base map layer
-           var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+           var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key='+cartoKey, {
               attribution: '© OpenStreetMap contributors, CartoDB'
             })
             

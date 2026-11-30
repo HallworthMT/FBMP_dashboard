@@ -214,7 +214,7 @@ var x = d3.scaleLinear()
 
 var y = d3.scaleLinear()
   //.domain([0, d3.max(site_data, d => d.relabunRelativeAbundance)]).nice()
-  .domain([0,12]).nice()
+  .domain([0,18]).nice()
   .range([sa_height - marginBottom, marginTop]);
 
 

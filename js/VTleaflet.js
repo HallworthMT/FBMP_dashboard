@@ -627,6 +627,7 @@ var FMBP_points = {
   }
   
 import{FBMP_transects} from "./VTshapes.js"
+import{cartoKey} from "./config.js"
 
 var vtCenter = [43.916944, -72.668056]; //VT geo center, downtown Randolph
 var valMap = false;
@@ -654,7 +655,7 @@ var leafletPlot = L.map(mapDiv, {
     });
 
 // Add base map layer
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'+cartoKey, {
   attribution: '© OpenStreetMap contributors, CartoDB'
 }).addTo(leafletPlot);
 

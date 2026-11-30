@@ -1,4 +1,6 @@
 import { apiUrl } from './config.js';
+import { cartoKey } from './config.js';
+
 
 window.addEventListener("load", (ev) => {
 retrieveTrends();

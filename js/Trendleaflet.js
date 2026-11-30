@@ -5,6 +5,17 @@ import{FBMP_points} from "./VTshapes.js"
 import{sel_species} from "./sppSummary.js"
 import{sppTrendMap} from "./sppSummary.js"
 import { apiUrl } from './config.js';
+import { cartoKey } from './config.js';
+
+// Imported variables are read-only in ES modules, so the map lives here
+// (remove sppTrendMap from the import in this file; export it if other files need it).
+let sppTrendMap = null;
+let SppTrendPts = null; // kept at module level so updateTrendMap can remove it
+
+// --- CHANGE THESE TWO to the fields that link a transect to its trend row ---
+const TRANSECT_ID_PROP = "TransectID";       // field in FBMP_transects feature.properties
+const TREND_ID_FIELD   = "trantrendTransect"; // matching field in the API rows
+const TREND_VALUE_FIELD = "trantrendTrend";   // the trend value in the API rows
 
 var sel_species_trend = "OVEN"
 
@@ -35,7 +46,8 @@ function makeTrendMap(){
       });
   
   // Add base map layer
- var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+ var simplebase = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key='+ cartoKey,
+   {
     attribution: '© OpenStreetMap contributors, CartoDB'
   })
   
