@@ -183,6 +183,8 @@ arcs.selectAll('path')
 		)
     .style("font-weight", "bold")
     .style("font-size", "12pt");
+// bring the text to the forefront 
+arcs.selectAll("text").raise();
 
     var innerCircle = svg.append("text")
        .attr('x',0)
